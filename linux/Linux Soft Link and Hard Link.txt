@@ -1,0 +1,98 @@
+Linux Soft Link and Hard Link
+They are used to create references to files.
+Two different ways to access the same data through different filenames.
+
+first understand what is inode:
+
+An inode is a data structure that stores information about a file, such as:
+	File permissions.
+	File ownership.
+	File size.
+	Timestamps.
+	Location of file data on the filesystem.
+	Link count.
+
+Important: An inode does not normally store the filename. The filename is stored in a directory entry that points to the inode.
+
+check inode:
+ls -i file.txt
+
+ls -li
+
+What Is a Hard Link?
+A hard link is another filename that points directly to the same inode as the original file.
+-Two different filenames access the same underlying file data.
+
+Create a hard link.
+
+-ln SOURCE DESTINATION
+-ln file1.txt hardlink.txt
+
+ls -li
+
+Test How a Hard Link Works:
+
+Let's modify the original file.
+
+-echo "Welcome to Linux" >> file1.txt
+
+Now read the hard link:
+
+-cat hardlink.txt
+
+When Do We Use Hard Links?
+
+1. When you want multiple filenames for the same file data.
+2. When you want another filename to remain usable if the original filename is deleted.
+3. When you want to avoid duplicating file data.
+4. When managing files on the same filesystem.
+
+Important limitations of hard links:
+
+- Normally, you cannot create hard links to directories.
+- You cannot create hard links across different filesystems.
+- Hard links cannot point to nonexistent files.
+- Hard links share the same inode and file permissions.
+
+What Is a Soft Link (Symbolic Link)?
+A soft link, also called a symbolic link or symlink, is a special file that stores the path to another file or directory.
+-It does not point directly to the original file's inode. Instead, it contains a pathname.
+
+Practical Example
+
+Step 1: Create an original file.
+-echo "Hello Linux Administrator" > file1.txt
+
+Step 2: Create a soft link.
+-ln -s file1.txt softlink.txt
+
+Syntax:
+ln -s SOURCE DESTINATION
+
+Step 3: Check both files.
+ls -li
+
+Output (illustrative):
+100245 -rw-r--r-- 1 root root 25 Nov 17 09:00 file1.txt
+100246 lrwxrwxrwx 1 root root 9 Nov 17 09:01 softlink.txt -> file1.txt
+
+Notice the differences:
+File		Inode
+
+file1.txt	100245
+softlink.txt	100246
+
+The inode numbers are different.
+
+Because a soft link is itself a separate file with its own inode.
+
+Its contents represent the path of the original file.
+
+When Do We Use Soft Links?
+
+1. When you want to create shortcuts to files.
+2. When you want to link directories.
+3. When you want to link files across different filesystems.
+4. When you want applications to access files through a consistent path.
+5. When managing different software versions.
+

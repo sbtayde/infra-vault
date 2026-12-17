@@ -1,0 +1,97 @@
+1. What is WinSCP?
+WinSCP (Windows Secure Copy) is a graphical file transfer application that allows you to transfer files between a Windows computer and a remote Linux server securely using SSH (Secure Shell).
+
+How WinSCP works:
+
+WinSCP communicates with the remote Linux server using supported file transfer protocols.
+
+The most important protocols are:
+
+Protocol			Full form			Purpose
+
+SFTP			SSH File Transfer Protocol	Secure file transfer over SSH
+SCP			Secure Copy Protocol		Secure file copying over SSH
+FTP			File Transfer Protocol		Traditional file transfer
+FTPS			FTP Secure			FTP protected by TLS
+
+How to connect WinSCP to Linux server?
+
+Collect EC2 connection details
+
+You need four things:
+
+Requirement	Example
+
+Host name	EC2 public IPv4 address
+Username	ec2-user
+Port number	22
+
+Configure SSH authentication
+Click:
+
+Advanced → SSH → Authentication
+
+Find the Private key file field.
+
+Select your .pem file.
+
+Private key	your-server-key.pem
+
+What is a private key?
+
+A private key is a cryptographic credential used to prove that you are authorized to access the server.
+
+Your EC2 instance has the corresponding public key in the user's ~/.ssh/authorized_keys file.
+
+The private key should remain on your trusted Windows machine when connecting directly from Windows.
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3. What is SCP?
+
+SCP (Secure Copy Protocol) is a command-line utility used to securely transfer files and directories between local and remote computers over an SSH (Secure Shell) connection.
+
+Real-world example:
+
+Imagine:
+- You have a website on your Windows laptop.
+- Your company has a Linux server running on AWS EC2.
+- You need to upload your website to that server.
+How will you transfer files?
+
+SCP solves this problem.
+
+2. SCP Syntax 
+
+scp [options] source destination
+
+important components:
+
+Component		Meaning
+
+scp		Secure Copy Protocol
+-i		Identity/private key file
+-r		Recursive directory transfer
+-P		Custom SSH port
+source		File you want to transfer
+destination	Where you want to transfer it
+
+Copy file from Linux server-1 to Linux server-2:
+
+steps:
+
+1.First copy the private key of the server-2 into the server-1 using WinSCP from your local to server-1
+
+2.Type the command "sudo scp -i private-key file username@public-lp:/destination-path
+
+Download file from Linux server-2 into Linux server-1:
+
+steps:
+
+1.Type the command "sudo scp -i private-key server-2-username@public-ip:/file /destination-to-download
+
+
+
+
+

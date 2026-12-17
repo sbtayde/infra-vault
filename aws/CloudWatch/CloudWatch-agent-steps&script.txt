@@ -1,0 +1,76 @@
+- CloudWatch-agent steps and script
+
+1. create role with TE=EC2, Permissions= CloudWatchFullaccess
+
+2. Launch an EC2 instance and attach role
+
+3. Sudo dnf update -y
+
+4. sudo dnf install -y amazon-cloudwatch-agent
+
+5. sudo dnf install -y nginx
+
+6. sudo systemctl enable nginx
+
+7. sudo mkdir -p /opt/aws/amazon-cloudwatch-agent/etc/
+
+8. configure amazon CloudWatch agent:
+
+sudo tee /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json > /dev/null <<EOF
+{
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          {
+            "file_path": "/var/log/nginx/access.log",
+            "log_group_name": "nginx-access-log",
+            "log_stream_name": "{instance_id}-access",
+            "timestamp_format": "%d/%b/%Y:%H:%M:%S"
+          },
+          {
+            "file_path": "/var/log/nginx/error.log",
+            "log_group_name": "nginx-error-log",
+            "log_stream_name": "{instance_id}-error"
+          }
+        ]
+      }
+    },
+    "log_stream_name": "nginx-logs"
+  }
+}
+EOF
+
+
+- tee allows you to save the output of a command to a file also displaying it on the terminal.
+
+9. Start the CloudWatch agent:
+
+sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
+-a fetch-config \
+-m ec2 \
+-c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json \
+-s
+
+
+-explanation:
+
+-a fetch-config --> fetches and loads the specified config file.
+
+-m ec2 --> tells the agent you are on an EC2 instance.
+
+-c file:/... --> specifies the location of your JSON configuration file.
+
+-s --> starts the agent
+
+
+
+
+
+
+
+
+
+
+
+

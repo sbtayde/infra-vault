@@ -1,0 +1,209 @@
+Linux Commands
+
+cat
+it is a tool, it copy standard input to standard output.
+
+-create file: cat > file
+-see the content of file: cat file
+-add new lines in existing file: cat >> file
+-concatenate the files into another file: cat file1 file2 > file3
+-to see content from bottom to top: tac file
+
+touch
+Create empty files and change files time stamp.
+
+-create an empty file: touch file
+
+Time stamp
+1.access time
+Last time when a file was accessed
+
+-change file's access time: touch -a file
+
+2.Modify time
+Last time when a file was modified
+
+-change modify time: touch -m file
+
+Note: touch command changes time to current time.
+
+vi editor
+a programmer text editor, it can be used to edit all kinds of plain text, it is specially useful for editing programs. mainly used for unix programs.
+
+Note: :w -> to save
+      :wq or :x -> to save and quit
+      :q -> quit
+      :q! -> force quite, no save
+      :i -> To insert
+
+note: vi is a standard whereas 'nano' has to be available depending on the Linux you use.
+
+nano editor
+nano is a simple user-friendly command line text editor designed for easy and intuitive text editing in unix/Linux systems.
+
+-nano file
+
+ctrl+o to save
+ctrl+x to exit
+
+mkdir
+create a directory
+
+-create a single directory: mkdir dir
+-create multiple directories: mkdir dir1 dir2 dir3
+-create nested directories: mkdir -p dir1/dir2/dir3
+-create multiple nested directories: mkdir -pv app/{img,code,conf,xyz}
+
+cd
+used to change the directories
+
+-change directory: cd dir2
+-one step back to the parent directory: cd ..
+-multiple steps back: cd ../../..
+
+pwd
+to check present working directory: pwd
+
+ls
+shows the list of files, directories
+
+-show files and directories: ls
+-show all files and directories: ls -a
+-show detailed information: ls -l
+
+cp
+copy the file
+
+-copy file from one destination to another: cp file1 /home/user/
+
+mv
+it is used to move file from one destination to another, and also used to rename file or directory.
+
+-move file or dir: mv file /dir
+-rename file or dir: mv file file1
+
+rmdir
+used to remove the specific empty directory
+
+-remove empty dir: rm dir
+-remove both the parent and the child dir: rmdir -p dir1/dir2
+
+rm
+used to remove file and dir
+
+-remove non-empty file and dir: rm -rf file
+-remove non-empty directories including parent and subdirectories: rm -rp file1/file2
+-remove empty dir: rm -r dir
+
+tail
+It is used to display the last part of a file, typically the last 10 lines by default.
+
+-tail file
+
+Note: tail -f is used to monitor file in real-time
+
+head
+used to display first part of a file, showing the first 10 lines by default.
+
+less
+It is a pager command used to view file -contents interactively, allowing both forward and backward navigation.
+
+-less file
+
+note: space -> next page
+      b     -> previous page
+      enter -> next line
+      q	    ->  quit
+
+Note: less does not load the entire file into memory, it is efficient for large files.
+
+more
+It is used to view file content page by page, but with limited navigation
+
+limitations: cannot scroll backward easily
+	     less flexible than "less"
+
+-more file
+
+note: space -> next page
+      enter -> next line
+      q     -> quit
+
+history
+It Displays the list of previously executed commands in the current shell session.
+
+-history
+
+hostname
+Displays systems hostname(computer name) on a Linux machine.
+
+-display hostname: hostname
+
+hostnamectl
+sets the hostname on a Linux machine.
+-set hostname: sudo hostnamectl set-hostname server-1
+
+ifconfig
+Displays or configures network interface, deprecated on modern systems replaced by 'ip'.
+
+-ifconfig (maybe not installed on ubuntu)
+
+-if missing: sudo apt install net-tools
+
+whoami
+displays the current logged-in user
+
+-whoami
+
+echo
+prints text or variable values to terminal
+
+-echo "hello guys"
+-echo $home
+
+Note: echo command is also used to empty the file.
+	-echo > file
+
+grep
+grep searches for matching text/patterns inside files or commands output.
+
+-to search: grep "error" logfile.txt
+-ignore cases: grep -i "error" logfile.txt
+-count matches: grep -c "error" logfile.txt
+-display lines that don't match: grep -v "error" logfile.txt
+-display line number: grep -n "error" logfile.txt
+-search recursively inside directories: grep -r "error" /var/log/
+
+sort
+It arranges lines of text alphabetically or numerically.
+
+-sort by alphabetical order: sort file.txt
+-sort by numeric order: sort -n file.txt
+
+tar(archive files)
+tar(tape archive) combines multiple files/dir into a single archive file.
+
+comman flags
+
+-c - create
+-v - verbose
+-f - filename
+-x - extract
+-z - gzip compression
+
+-to archive: tar -cvf file1.tar file
+
+-to extract archive: tar -xvf file1.tar
+
+-to create compressed archive: tar -cvzf file1.tar.gz file1
+
+gzip
+compress files using GNU zip compression.
+
+-compress: gzip file.tar
+
+gunzip
+unzip files
+
+-unzip: gunzip file.tar.gz
+
